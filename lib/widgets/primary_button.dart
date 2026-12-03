@@ -17,8 +17,12 @@ class PrimaryButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: cinemaBrand,
         foregroundColor: cinemaFontWhite,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.zero,
+        )
       ),
       child: Text(label),
+      
     );
   }
 }

@@ -16,7 +16,7 @@ class PrimaryButton extends StatelessWidget {
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: cinemaBrand,
-        foregroundColor: cinemaFontWhite,
+        foregroundColor: cinemaSurface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.zero,
         )

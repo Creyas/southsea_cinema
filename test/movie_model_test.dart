@@ -78,5 +78,46 @@ void main() {
       expect(movie.ticketPrice, 8.50);
       expect(movie.posterImagePath, 'assets/images/test.jpg');
     });
+
+    test('converts JSON to a Movie and back with all fields', () {
+      const movieJson = <String, dynamic>{
+        'id': 'test-movie',
+        'title': 'Test Movie',
+        'synopsis': 'Test synopsis',
+        'ageRating': 'PG',
+        'runtime': '1h 30m',
+        'screeningTime': '18:00',
+        'ticketPrice': 8.50,
+        'posterImagePath': 'assets/images/test.jpg',
+      };
+      final movie = Movie.fromJson(movieJson);
+
+      expect(movie.id, 'test-movie');
+      expect(movie.title, 'Test Movie');
+      expect(movie.synopsis, 'Test synopsis');
+      expect(movie.ageRating, 'PG');
+      expect(movie.runtime, '1h 30m');
+      expect(movie.screeningTime, '18:00');
+      expect(movie.ticketPrice, 8.50);
+      expect(movie.posterImagePath, 'assets/images/test.jpg');
+      expect(movie.toJson(), equals(movieJson));
+    });
+
+    test('converts a whole-number JSON price to double', () {
+      final json = <String, dynamic>{
+        'id': 'test-movie',
+        'title': 'Test Movie',
+        'synopsis': 'Test synopsis',
+        'ageRating': 'PG',
+        'runtime': '1h 30m',
+        'screeningTime': '18:00',
+        'ticketPrice': 8,
+        'posterImagePath': 'assets/images/test.jpg',
+      };
+      final movie = Movie.fromJson(json);
+
+      expect(movie.ticketPrice, 8.0);
+      expect(movie.ticketPrice, isA<double>());
+    });
   });
 }

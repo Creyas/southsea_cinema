@@ -3,6 +3,8 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/models/basket_item.dart';
 
 class MovieListing extends StatefulWidget {
   const MovieListing({
@@ -24,7 +26,7 @@ class _MovieListingState extends State<MovieListing> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-       title: const Text(appTitle),
+        title: const Text(appTitle),
       ),
       drawer: const NavDrawer(),
       body: SingleChildScrollView(
@@ -63,10 +65,9 @@ class _MovieListingState extends State<MovieListing> {
             const SizedBox(height: 24),
             DropdownMenu<int>(
               textStyle: const TextStyle(
-                color: cinemaBrand,
-                fontSize: 18,
-                fontWeight: FontWeight.w500
-              ) ,
+                  color: cinemaBrand,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500),
               initialSelection: _ticketQuantity,
               onSelected: (int? value) {
                 if (value != null) {
@@ -91,6 +92,12 @@ class _MovieListingState extends State<MovieListing> {
                   _bookingMessage =
                       'Added $_ticketQuantity tickets to the order';
                 });
+                BasketRepository.instance.addItem(
+                  BasketItem(
+                    movie: widget.movie,
+                    quantity: _ticketQuantity,
+                  ),
+                );
               },
             ),
             Text(_bookingMessage),

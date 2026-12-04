@@ -24,4 +24,14 @@ class BasketRepository {
   void clear() {
     _items.clear();
   }
+
+  void updateQuantity(int index, int quantity) {
+    if (index < 0 || index >= _items.length || quantity < 1) return;
+
+    final item = _items[index];
+    _items[index] = BasketItem(
+      movie: item.movie,
+      quantity: quantity,
+    );
+  }
 }

@@ -28,23 +28,54 @@ class _BasketScreenState extends State<BasketScreen> {
                 for (var index = 0; index < items.length; index++) ...[
                   ListTile(
                     title: Text(
-                      '${items[index].quantity} × '
-                      '${items[index].movie.title}',
+                      '${items[index].quantity} × ${items[index].movie.title}',
+                      style: const TextStyle(color: cinemaBrandLight),
                     ),
                     subtitle: Text(
                       '£${items[index].subtotal.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        color: cinemaFontMuted,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () {
-                        setState(() => basket.removeItem(index));
-                      },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          onPressed: () {
+                            setState(() {
+                              basket.updateQuantity(
+                                  index, items[index].quantity + 1);
+                            });
+                          },
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.remove),
+                          onPressed: items[index].quantity > 1
+                              ? () {
+                                  setState(() {
+                                    basket.updateQuantity(
+                                        index, items[index].quantity - 1);
+                                  });
+                                }
+                              : null,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () {
+                            setState(() => basket.removeItem(index));
+                          },
+                        ),
+                      ],
                     ),
                   ),
                   const Divider(),
                 ],
                 Text(
                   'Total: £${basket.total.toStringAsFixed(2)}',
+                  style: const TextStyle(color: cinemaBrandLight),
                 ),
                 PrimaryButton(
                   label: 'Checkout',

@@ -65,4 +65,24 @@ void main() {
 
     expect(find.text('Your basket is empty'), findsOneWidget);
   });
+
+  testWidgets('removes an item and checkout clears the remaining basket',
+      (tester) async {
+    final basket = BasketRepository.instance;
+    basket.addItem(const BasketItem(movie: testMovie, quantity: 1));
+    basket.addItem(const BasketItem(movie: testMovie, quantity: 2));
+
+    await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
+
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pump();
+
+    expect(find.text('2 × Test Movie'), findsOneWidget);
+
+    await tester.tap(find.text('Checkout'));
+    await tester.pump();
+
+    expect(basket.getItems(), isEmpty);
+    expect(find.text('Your basket is empty'), findsOneWidget);
+  });
 }

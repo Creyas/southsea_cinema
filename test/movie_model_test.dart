@@ -54,5 +54,29 @@ void main() {
 
       expect(movie.formattedPrice, '£8.50');
     });
+
+    test('can be created from JSON', () {
+      const movieJson = <String, dynamic>{
+        'id': 'test-movie',
+        'title': 'Test Movie',
+        'synopsis': 'Test synopsis',
+        'ageRating': 'PG',
+        'runtime': '1h 30m',
+        'screeningTime': '18:00',
+        'ticketPrice': 8.50,
+        'posterImagePath': 'assets/images/test.jpg',
+      };
+
+      final movie = Movie.fromJson(movieJson);
+
+      expect(movie.id, 'test-movie');
+      expect(movie.title, 'Test Movie');
+      expect(movie.synopsis, 'Test synopsis');
+      expect(movie.ageRating, 'PG');
+      expect(movie.runtime, '1h 30m');
+      expect(movie.screeningTime, '18:00');
+      expect(movie.ticketPrice, 8.50);
+      expect(movie.posterImagePath, 'assets/images/test.jpg');
+    });
   });
 }

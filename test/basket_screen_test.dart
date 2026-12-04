@@ -39,13 +39,15 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
 
     expect(find.text('2 × Test Movie'), findsOneWidget);
-    expect(find.text('£17.00'), findsNWidgets(2));
+    expect(find.text('£17.00'), findsOneWidget);
+    expect(find.text('Total: £17.00'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
     expect(find.text('3 × Test Movie'), findsOneWidget);
-    expect(find.text('£25.50'), findsNWidgets(2));
+    expect(find.text('£25.50'), findsOneWidget);
+    expect(find.text('Total: £25.50'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.remove));
     await tester.pump();

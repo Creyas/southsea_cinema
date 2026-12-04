@@ -1,7 +1,32 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:southsea_cinema/models/movie.dart';
 
 class MovieRepository {
+  List<Movie>? _cachedMovies;
+
+  Future<List<Movie>> loadMoviesFromAsset({
+    String assetPath = 'assets/data/movies.json',
+  }) async {
+    final jsonString = await rootBundle.loadString(assetPath);
+    final jsonList = jsonDecode(jsonString) as List<dynamic>;
+    final loadedMovies = <Movie>[];
+
+    for (final item in jsonList) {
+      final movieJson = item as Map<String, dynamic>;
+      loadedMovies.add(Movie.fromJson(movieJson));
+    }
+
+    _cachedMovies = loadedMovies;
+    return loadedMovies;
+  }
+
   List<Movie> getMovies() {
+    final cachedMovies = _cachedMovies;
+    if (cachedMovies != null) {
+      return cachedMovies;
+    }
     return const [
       Movie(
         id: 'the-dark-knight',

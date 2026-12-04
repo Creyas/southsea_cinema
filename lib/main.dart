@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/views/home_view.dart';
+import 'package:southsea_cinema/views/basket_screen.dart';
 
 void main() {
   runApp(const SouthseaCinemaApp());
@@ -29,6 +30,10 @@ class SouthseaCinemaApp extends StatelessWidget {
         ),
       ),
       home: HomeView(),
+      routes: {
+        '/home': (context) => HomeView(),
+        '/basket': (context) => const BasketScreen(),
+      },
     );
   }
 }

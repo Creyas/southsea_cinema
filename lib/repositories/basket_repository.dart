@@ -19,8 +19,7 @@ class BasketRepository {
     }
   }
 
-  double get total =>
-      _items.fold(0.0, (sum, item) => sum + item.subtotal);
+  double get total => _items.fold(0.0, (sum, item) => sum + item.subtotal);
 
   void clear() {
     _items.clear();
